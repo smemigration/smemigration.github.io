@@ -253,7 +253,7 @@ export function bseView(d) {
 <section class="way"><h3>Way 1: NSE and BSE main boards together</h3>
 <p>The company applies to both main boards at the same time. Once NSE gives its in-principle approval, BSE treats its own criteria as met. <b>Only the NSE rules count, and there is no ₹1,000 Cr rule.</b></p>
 <p><span class="res ${bad ? "fail" : w.own.kind === "PASS" ? "pass" : "manual"}">${bad ? `Not open now: ${plural(bad, "NSE rule", "NSE rules")} failed` : w.own.kind === "PASS" ? "Open: every NSE rule passed" : `May be open: no NSE rule failed, ${w.own.open.length} left to check`}</span>. See the NSE main board tab.</p>
-<p class="small">Rule used: ${note}, in force from 2 December 2026.</p></section>
+<p class="small">Rule used: ${note}, in force from 2 December 2026. <a href="${esc(ROUTES["BSE>BSE"].doc[0])}" target="_blank" rel="noopener">Open the full official document</a>.</p></section>
 <div class="or-line"><span>OR</span></div>
 <details class="way"${w.best === "together" ? "" : " open"}><summary>Way 2: BSE main board alone (direct listing). <span class="res ${w.direct.kind.toLowerCase()}">${w.direct.kind === "FAIL" ? `${plural(w.direct.failed.length, "rule", "rules")} failed` : `None failed, ${w.direct.open.length} to check`}</span></summary>
 <p>For a company that goes to BSE without the NSE main board. Here BSE asks for ₹1,000 Cr market cap with enough trading, or ₹100 Cr revenue in each of the last 3 years.</p>
@@ -266,7 +266,7 @@ export function routeView(route, data, title = "") {
   const by = Object.fromEntries(results.map((r) => [r.id, r])), x = { d: data, ex: route.slice(0, 3), results };
   const button = (key, text, n) => `<button type="button" data-show="${key}"${key === "" ? ' class="on"' : ""}>${text} (${n})</button>`;
   return `<div class="verdict ${v.kind.toLowerCase()}"><p class="answer">${title}${verdictText(v)}</p>${details(v, x).map((t) => `<p>${t}</p>`).join("")}</div>
-<p class="small">Rules used: ${esc(info.source)}.${info.doc ? ` <a href="${esc(info.doc[0])}" target="_blank" rel="noopener">Open the full official document</a>.` : info.older ? ` <a href="${esc(info.older[0])}" target="_blank" rel="noopener">Open BSE's document of 1 March 2026</a>, the version before this notice.` : ""}${by.bse_2 ? "" : " All rules below are compulsory."}</p>
+<p class="small">Rules used: ${esc(info.source)}.${info.doc ? ` <a href="${esc(info.doc[0])}" target="_blank" rel="noopener">Open the full official document</a>.` : ""}${by.bse_2 ? "" : " All rules below are compulsory."}</p>
 <div class="show" role="group" aria-label="Show rules">Show: ${button("", "All", v.total)} ${button("FAIL", "Failed", v.failed.length)} ${button("MANUAL", "To check", v.open.length)} ${button("PASS", "Passed", v.passed.length)}</div>
 ${SECTIONS[route].map(([name, items]) => `<section class="block"><h3>${esc(name)}</h3>
 <table class="rules"><thead><tr><th class="no">No.</th><th>Rule</th><th>Needed</th><th>Company has</th><th>Result</th></tr></thead>${items.map((i) => ruleRow(i, by, x)).join("")}</table></section>`).join("\n")}`;

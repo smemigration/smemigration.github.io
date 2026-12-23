@@ -12,15 +12,18 @@ export const ROUTES = {
     source: "BSE notice 20260223-19, Annexure A, “direct listing”, in force from 1 March 2026",
     doc: ["https://www.bseindia.com/downloads1/SME_companies_migration_to_Main_Board.pdf", "BSE eligibility criteria, 1 March 2026 (PDF)"],
     note: "These rules are only for a company that goes to BSE alone. If it applies to the NSE and BSE main boards together, BSE treats " +
-          "its own criteria as met once NSE gives in-principle approval (BSE notice 20261202-11, note i)." },
+          "its own criteria as met once NSE gives in-principle approval (BSE notice 20261202-11, note i). The notice of 2 December 2026 changed the " +
+          "rules for moving up from BSE SME. On 23 December 2026 BSE's list of notices had nothing newer for direct listing." },
   "BSE>NSE": { from: "BSE SME", to: "NSE main board",
     source: "NSE master circular of 30 April 2026, section 4.2 (circular NSE/SME/61057 of 7 March 2024), in force from 1 April 2024",
     doc: ["https://nsearchives.nseindia.com/content/circulars/SME61057.zip", "NSE circular NSE/SME/61057 (ZIP file, see part B of Annexure 1)"] },
   "BSE>BSE": { from: "BSE SME", to: "BSE main board",
     source: "BSE notice 20261202-11, in force from 2 December 2026",
-    // BSE's own copy of the December notice has no working address yet; its PDF still shows the version before.
-    older: ["https://www.bseindia.com/downloads1/SME_companies_migration_to_Main_Board.pdf", "BSE eligibility criteria, 1 March 2026 (PDF)",
-      "This is the version before the notice of 2 December 2026, which changed some limits. BSE has no working link to the new one yet."] },
+    doc: ["https://www.bseindia.com/downloads/UploadDocs/Notices/Attach/Annexure02122026$7c5e7864-9e4e-473b-8ea6-1167a1a9ee53.pdf",
+      "BSE eligibility criteria, 2 December 2026 (PDF)"],
+    notice: ["https://www.bseindia.com/downloads/UploadDocs/Notices/20261202-11/20261202-11.pdf", "BSE notice 20261202-11 (PDF)"],
+    note: "Where SEBI's ICDR rules or BSE's main board criteria say something else, or change later, those come first (note ii). " +
+          "The ₹1 Cr operating profit also changes when SEBI changes its rules." },
 };
 
 // ── Building blocks ─────────────────────────────────────────────────────────
@@ -188,7 +191,7 @@ function bseOwn(d) {
     ["bsd_10c", "Promoters or directors not fugitive economic offenders"],
     ["bsd_10d", "No IBC proceedings pending against the company before NCLT"],
     ["bsd_10e", "Not currently suspended by BSE"]]);
-  manual(res, "bsd_11", "Surveillance status", "Not under ESM / ASM / GSM or trade-to-trade when applying; 2-month cooling-off after leaving.");
+  manual(res, "bsd_11", "Surveillance status", "Not under ESM / ASM / GSM, or trade-to-trade for surveillance reasons, when applying; 2-month cooling-off after leaving.");
   group(res, "bsd_12", "Debt defaults, complaints and audit", [
     ["bsd_12a", "No pending defaults on bonds / debt / FD by the company or its promoters"],
     ["bsd_12b", "No SCORES complaint pending for more than 21 days"],
@@ -332,10 +335,10 @@ export const SECTIONS = {
     ["Listing and shareholding", [["nso_6", "6"], ["nso_7", "7"], ["nso_10", "8"]]],
     ["Legal and documents", [["nso_9", "9"], ["nso_11", "10"], ["nso_12", "11"], ["nso_13", "12"], ["nso_14", "13"], ["nso_15", "14"]]],
   ],
-  "BSE>BSE": [
+  "BSE>BSE": [ // the numbers are the ones in BSE's document
     ["Money and size", [["bsd_1", "1"], ["bsd_2", "2"], ["bsd_3", "3"], ["bsd_4", "4", "Every year"], ["bsd_5", "5"]]],
-    ["Listing and shareholding", [["bsd_6", "6"], ["bsd_7", "7"], ["bsd_8", "8"], ["bsd_8b", "9"]]],
-    ["Legal and compliance", [["bsd_9", "10"], ["bsd_10", "11", "All required"], ["bsd_11", "12"], ["bsd_12", "13", "All required"]]],
+    ["Listing and shareholding", [["bsd_8", "6"], ["bsd_8b", "8"], ["bsd_6", "10"], ["bsd_7", "11"]]],
+    ["Legal and compliance", [["bsd_10", "7", "All required"], ["bsd_11", "7.6"], ["bsd_9", "9"], ["bsd_12", "12–14", "All required"]]],
   ],
   "NSE>BSE": [
     ["Either / or: Option A or Option B is enough", [["bse_2", "2+3", "Either / or"]]],

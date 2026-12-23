@@ -91,12 +91,26 @@ LINES = {
         "nso_11": (r"due diligence certificate not older than 3 months", None, None, None), "nso_12": (r"disclosures for all material Litigation", None, None, None),
         "nso_13": (r"two months from the date the security has come out of trade-to-trade category", None, None, None),
         "nso_14": (r"Redressal mechanism of Investor grievance.*PAN and DIN", None, None, None), "nso_15": (r"Change in Control of a Company/Utilisation of funds", None, None, None)}),
-    # BSE's own copy of notice 20261202-11 has no working address, so its words cannot be checked here; read on 23 December 2026.
-    "BSE>BSE": (None, {
-        "bsd_1": (None, F("paid_up_capital_cr"), 10, True), "bsd_2": (None, F("avg_mcap_3m_cr"), 100, True), "bsd_3": (None, Y("revenue_history"), 100, True),
-        "bsd_4": (None, None, None, None), "bsd_4_2026": (None, Y3("ebitda_history"), 1, True), "bsd_5": (None, Y("net_worth_history"), 75, True),
-        "bsd_6": (None, F("listed_years"), 3, True), "bsd_7": (None, F("public_shareholders"), 500, True), "bsd_8": (None, F("promoter_holding_pct"), 20, True),
-        **{i: (None, None, None, None) for i in ("bsd_8b", "bsd_9", "bsd_10", "bsd_10a", "bsd_10b", "bsd_10c", "bsd_10d", "bsd_10e", "bsd_11", "bsd_12", "bsd_12a", "bsd_12b", "bsd_12c")}}),
+    "BSE>BSE": ("BSE-20261202-11_Annexure", {
+        "bsd_1": (r"Paid-up Capital At least Rs\. 10 crores", F("paid_up_capital_cr"), 10, True),
+        "bsd_2": (r"Average market capitalisation of Rs\. 100 crores over preceding 3 months", F("avg_mcap_3m_cr"), 100, True),
+        "bsd_3": (r"Revenue from operations of at least Rs\. 100 crores in the immediately preceding financial year", Y("revenue_history"), 100, True),
+        "bsd_4": (r"In each of the immediately preceding 3 full financial years.*Operating Profits \(earnings before interest, depreciation and tax\) of Rs\. 1 ?crore", None, None, None),
+        "bsd_4_2026": (r"Operating Profits \(earnings before interest, depreciation and tax\) of Rs\. 1 ?crore", Y3("ebitda_history"), 1, True),
+        "bsd_5": (r"Net worth of at least Rs\. 75 crores in the immediately preceding financial year", Y("net_worth_history"), 75, True),
+        "bsd_6": (r"Listed for at least 3 years", F("listed_years"), 3, True),
+        "bsd_7": (r"Minimum 500 public shareholders as per the latest shareholding pattern", F("public_shareholders"), 500, True),
+        "bsd_8": (r"At least 20% at the time of making application.*promoter group may also be considered.*no identifiable promoter", F("promoter_holding_pct"), 20, True),
+        "bsd_8b": (r"100% in demat form", None, None, None), "bsd_9": (r"No outstanding non-compliance at the time of making application", None, None, None),
+        "bsd_10": (r"Regulatory action", None, None, None), "bsd_10a": (r"No SEBI debarment orders are continuing against the Company", None, None, None),
+        "bsd_10b": (r"not a wilful defaulter or a fraudulent borrower", None, None, None), "bsd_10c": (r"not fugitive economic offender", None, None, None),
+        "bsd_10d": (r"No proceedings pending against the company under Insolvency and Bankruptcy Code 2016", None, None, None),
+        "bsd_10e": (r"Not currently suspended by the Exchange", None, None, None),
+        "bsd_11": (r"Not under any surveillance measures.*Trade-to-Trade category.{1,3}for surveillance reasons.*2 months cooling off", None, None, None),
+        "bsd_12": (r"No pending Defaults with respect to bonds.*SCORES.*audit qualification", None, None, None),
+        "bsd_12a": (r"No pending Defaults with respect to bonds/ debt instrument/ Fixed Deposits by company and promoters", None, None, None),
+        "bsd_12b": (r"No investor complaints pending on SCORES beyond 21 days", None, None, None),
+        "bsd_12c": (r"no audit qualification in the immediately preceding financial year.*Board of Directors of the Company must justify", None, None, None)}),
 }
 
 
