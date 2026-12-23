@@ -1,12 +1,13 @@
 // Builds the website into ../dist from ../build/facts.json. Needs only Node, no packages.
 //   node site/build.mjs            BASE_URL=https://name.github.io/ sets the public address
-import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, cpSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { esc, fmt, mark, routeView, differences, history, inWords, verdictText, check, verdict, longDate, ROUTES, bseWays } from "./render.js";
 import { companyBody, gaps } from "./company.js";
 import { listing, watched, since, given, ruleData } from "./bse-check.js";
+import { routesBody, documents } from "./routes.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url)), root = join(here, ".."), dist = join(root, "dist");
 const facts = JSON.parse(readFileSync(join(root, "build", "facts.json"), "utf8"));
@@ -24,6 +25,7 @@ const FILES = ["style.css", "app.js", "render.js", "rules.js", "bse-check.js", "
 const version = createHash("sha256").update(FILES.map((f) => readFileSync(join(here, f))).join("")).digest("hex").slice(0, 8);
 mkdirSync(join(dist, "a", version), { recursive: true });
 for (const f of FILES) copyFileSync(join(here, f), join(dist, "a", version, f)); // new folder per change: no stale cache
+cpSync(join(here, "documents"), join(dist, "documents"), { recursive: true });
 
 const ran = facts.run?.at; // missing until the first daily run
 const updated = ran ? ` Last updated ${longDate(ran.slice(0, 10))}, ${ran.slice(11, 16)} (India time).` : "";
@@ -31,7 +33,7 @@ const pages = [];
 
 function page(path, { title, description, body, scripts = "", noindex }) {
   const depth = path.split("/").length - 1, up = noindex ? new URL(SITE).pathname : "../".repeat(depth) || "./";
-  const nav = [["", "Companies"], ["bse-check/", "BSE SME"], ["compare/", "NSE vs BSE"], ["rules/", "Rules"]]
+  const nav = [["", "Companies"], ["bse-check/", "BSE SME"], ["routes/", "4 routes"], ["compare/", "NSE vs BSE"], ["rules/", "Rules"]]
     .map(([to, text]) => `<a href="${up}${to}"${path === `${to}index.html` ? ' aria-current="page"' : ""}>${text}</a>`).join("");
   const html = `<!DOCTYPE html>
 <html lang="en-IN" data-base="${up}" data-until="${until}"${API ? ` data-api="${esc(API)}"` : ""}>
@@ -185,11 +187,18 @@ ${field("mcap", "Average market cap, 3 months, ₹ Cr", "Average closing price o
 </div>`,
 });
 
+// ── All four routes: rules and companies ────────────────────────────────────
+page("routes/index.html", {
+  title: "SME migration: all four routes between NSE and BSE, with every company",
+  description: `NSE to NSE, NSE to BSE, BSE to NSE and BSE to BSE: the rules of each route, and all ${list.length + bse.length} SME companies sorted by result.`,
+  body: routesBody({ nse: sorted, answers, bse, dataOf: (b) => ruleData(b, given(b, ys), ys, b.data_until), until }),
+});
+
 // ── Comparison and rules ────────────────────────────────────────────────────
 page("compare/index.html", {
   title: "NSE and BSE main board migration rules compared",
   description: "The four ways an SME company can move to a main board, and the main differences between their rules.",
-  body: `<h1>NSE and BSE rules compared</h1><p>An SME company can move to the main board of either exchange, so there are four sets of rules. The main differences are shown. Paid-up capital of ₹10 Cr and 3 years of listing are the same everywhere. Smaller differences (complaints, audit remarks, lock-in, surveillance) are in the full rule list of each route.</p><p><b>An NSE SME company has two ways to the BSE main board.</b> It can apply to NSE and BSE together: BSE then treats its own criteria as met once NSE gives in-principle approval, so only the NSE rules count. Or it can go to BSE alone, which BSE calls direct listing. The ₹1,000 Cr market cap belongs only to direct listing.</p>${differences(Object.keys(ROUTES))}`,
+  body: `<h1>NSE and BSE rules compared</h1><p>An SME company can move to the main board of either exchange, so there are four sets of rules. The main differences are shown here; <a href="../routes/">all rules and companies of each route</a> are on their own page. Paid-up capital of ₹10 Cr and 3 years of listing are the same everywhere. Smaller differences (complaints, audit remarks, lock-in, surveillance) are in the full rule list of each route.</p><p><b>An NSE SME company has two ways to the BSE main board.</b> It can apply to NSE and BSE together: BSE then treats its own criteria as met once NSE gives in-principle approval, so only the NSE rules count. Or it can go to BSE alone, which BSE calls direct listing. The ₹1,000 Cr market cap belongs only to direct listing.</p>${differences(Object.keys(ROUTES))}`,
 });
 
 page("rules/index.html", {
@@ -197,8 +206,8 @@ page("rules/index.html", {
   description: "Which NSE and BSE circulars are used, where every figure comes from and how it is calculated.",
   body: `<h1>Rules and sources</h1>
 <h2 id="documents">Official documents</h2>
-<p>The rules on this website come from these documents of NSE and BSE. The links open the exchange's own copy. Before you apply, ask the exchange whether a newer one is out.</p>
-<table class="diff docs"><thead><tr><th>Moving</th><th>Rules used</th><th>Document</th></tr></thead><tbody>${Object.values(ROUTES).map((r) => `<tr><th scope="row">${r.from} to ${r.to}</th><td data-l="Rules used">${esc(r.source)}.${r.note ? ` ${esc(r.note)}` : ""}</td><td data-l="Document">${[r.doc, r.notice].filter(Boolean).map((l) => `<a href="${esc(l[0])}" target="_blank" rel="noopener">${esc(l[1])}</a>`).join("<br>")}</td></tr>`).join("")}</tbody></table>
+<p>The rules on this website come from these documents of NSE and BSE. The links open the exchange's own copy; the BSE documents of 2 December 2026 are also kept on this website. Before you apply, ask the exchange whether a newer one is out.</p>
+<table class="diff docs"><thead><tr><th>Moving</th><th>Rules used</th><th>Document</th></tr></thead><tbody>${Object.values(ROUTES).map((r) => `<tr><th scope="row">${r.from} to ${r.to}</th><td data-l="Rules used">${esc(r.source)}.${r.note ? ` ${esc(r.note)}` : ""}</td><td data-l="Document">${documents(r, "../")}</td></tr>`).join("")}</tbody></table>
 <h2>What the results mean</h2>
 <table class="diff"><tbody><tr><th scope="row">${mark("PASS")}</th><td>The published figure meets the limit.</td></tr><tr><th scope="row">${mark("FAIL")}</th><td>The published figure does not meet the limit.</td></tr>
 <tr><th scope="row">${mark("MANUAL")}</th><td>The rule needs a document or a search on another website, or the figure was not found. It is never guessed.</td></tr></tbody></table>

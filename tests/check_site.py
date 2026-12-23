@@ -54,6 +54,16 @@ for p in pages:
         del bad[before:]
 need(len(odd) <= len(facts) / 50, f"{len(odd)} problems on company pages")
 
+# All four routes: every company exactly once on each.
+bse = json.loads((ROOT / "build" / "facts.json").read_text("utf-8"))["bse"]
+panels = (DIST / "routes" / "index.html").read_text("utf-8").split('<div class="panel"')[1:]
+need(len(panels) == 4, f"{len(panels)} routes on the page of all routes")
+for panel, want in zip(panels, [sorted(facts), sorted(facts), sorted(bse), sorted(bse)]):
+    found = sorted(unquote(a or b) for a, b in re.findall(r'href="\.\./(?:company/([^"/]+)/|bse-check/\?code=(\w+))"', panel))
+    need(found == want, f"{panel[5:14]}: {len(found)} companies listed, {len(want)} expected")
+for pdf in (ROOT / "site" / "documents").iterdir():
+    need((DIST / "documents" / pdf.name).read_bytes()[:4] == b"%PDF", f"{pdf.name} is not a PDF")
+
 print(f"{len(pages)} pages checked, {len(bad)} problem(s)")
 for b in (bad + odd)[:20]:
     print("  -", b)

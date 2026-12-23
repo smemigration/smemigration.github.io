@@ -190,13 +190,19 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   const tab = e.target.closest?.('.routes [role="tab"]');
   if (tab && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
-    const other = $$('.routes [role="tab"]').find((t) => t !== tab);
+    const tabs = $$('.routes [role="tab"]'), other = tabs.at((tabs.indexOf(tab) + (e.key === "ArrowRight" ? 1 : -1)) % tabs.length);
     openRoute(other, true);
     other.focus();
   }
 });
-const wanted = $$('.routes [role="tab"]').find((t) => `#${t.dataset.route}` === location.hash);
-if (wanted) openRoute(wanted);
+const wanted = $$('.routes [role="tab"]').find((t) => t.dataset.route === location.hash.replace(/^#(c-)?/, "")); // "c-": the companies of a route
+if (wanted) {
+  openRoute(wanted);
+  if (location.hash.startsWith("#c-")) {
+    const there = () => document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    document.readyState === "complete" ? there() : addEventListener("load", () => setTimeout(there)); // after the browser's own jump
+  }
+}
 drawStars();
 document.addEventListener("drawn", drawStars);
 

@@ -33,14 +33,14 @@ export function fmt(v, unit, digits = 2) {
 
 // ── Needed, company has, and the gap ────────────────────────────────────────
 
-function needed(r) {
+export function needed(r) {
   if (r.required === null) return "";
   if (r.id === "nse_4") return `${r.required} of 3 years`;
   if (r.required === 0 && r.mode === "gt") return "Above zero";
   return `${{ gte: "At least", gt: "More than", lte: "Up to" }[r.mode]} ${amount(r.required, r.unit, Number.isInteger(r.required) ? 0 : 2)}`;
 }
 
-function has(r) {
+export function has(r) {
   if (r.shown) return esc(r.shown);
   if (r.actual === null) return "";
   if (r.id === "nse_4") return `${r.actual} of 3 years`;
@@ -308,6 +308,9 @@ function sizeCell(route, results) {
 <div class="or-line"><span>OR</span></div>
 <div class="choice"><h4>Option B: revenue alone</h4>${line("Revenue")}</div>${c ? `<p class="either-result">Result: ${mark(c.status)}, ${met}.</p>` : ""}</td>`;
 }
+
+/** Option A OR option B of BSE's direct listing, without a company. */
+export const options = () => sizeCell("NSE>BSE").replace(/^<td[^>]*>|<\/td>$/g, "");
 
 /** Table of the rules that differ between routes; with data it also shows the company's figures. */
 export function differences(routes, data) {

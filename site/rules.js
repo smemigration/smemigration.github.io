@@ -22,6 +22,8 @@ export const ROUTES = {
     doc: ["https://www.bseindia.com/downloads/UploadDocs/Notices/Attach/Annexure02122026$7c5e7864-9e4e-473b-8ea6-1167a1a9ee53.pdf",
       "BSE eligibility criteria, 2 December 2026 (PDF)"],
     notice: ["https://www.bseindia.com/downloads/UploadDocs/Notices/20261202-11/20261202-11.pdf", "BSE notice 20261202-11 (PDF)"],
+    copies: [["documents/bse-criteria-2-december-2026.pdf", "BSE eligibility criteria, 2 December 2026 (PDF)"],
+      ["documents/bse-notice-20261202-11.pdf", "BSE notice 20261202-11 (PDF)"]], // unchanged copies, in site/documents
     note: "Where SEBI's ICDR rules or BSE's main board criteria say something else, or change later, those come first (note ii). " +
           "The ₹1 Cr operating profit also changes when SEBI changes its rules." },
 };
