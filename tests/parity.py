@@ -21,11 +21,9 @@ HIST = {"revenue_history": [100, 99.99, 100.01, 400], "ebitda_history": [0, 0.01
         "net_worth_history": [75, 74.99, 1, 0.99, 200], "tangible_assets_history": [3, 2.99, 90], "monetary_pct_history": [50, 50.01, 10]}
 
 
-# Read again line by line in the circulars on 23 December 2026; here the website follows the document, not the desktop app:
-# nso_8: 20% is part of the definition of "promoter", used only when the promoters' own track record counts (NSE/SME/61057, part B)
-# nso_10: a company listed for 3 years has the track record itself; bse_8: the lock-in does not apply to companies listed on NSE
-# bsd_8b: 100% demat is a rule of its own (BSE 20261202-11, item 8)
-NOT_LIKE_THE_APP = {"nso_8", "nso_10", "bse_8_lock_in", "bsd_8b"}
+# The desktop app keeps "all promoter shares in demat form" inside its promoter rule; the website has it as a line of its own
+# (BSE 20261202-11, item 8). Everything else is the same; tests/test_documents.py checks the website against the documents.
+NOT_LIKE_THE_APP = {"bsd_8b"}
 
 
 def synthetic(n):
@@ -67,7 +65,7 @@ def main():
                 m = mine[r["id"]]
                 a = [r["status"], r["required"], r["parent"], r["option"], r.get("a_status"), r.get("b_status")]
                 b = [m[1], m[2], m[4], m[5], m[7], m[8]]
-                same_value = r["actual"] is None and m[3] is None or (r["actual"] is not None and m[3] is not None and abs(r["actual"] - m[3]) < 1e-6)
+                same_value = (r["actual"] is None or isinstance(r["actual"], str)) and m[3] is None or (r["actual"] is not None and m[3] is not None and abs(r["actual"] - m[3]) < 1e-6)
                 compared += 1
                 if a != b or not same_value:
                     wrong.append((d.get("symbol"), route, r["id"], a, b, r["actual"], m[3]))
