@@ -1,6 +1,6 @@
 {
-"at": "2027-01-01T15:08+05:30",
+"at": "2027-01-02T03:18+05:30",
 "full": false,
-"problems": [],
-"worked": {"BSE daily files": "2026-12-31", "BSE first days": "2027-01-01", "NSE daily files": "2026-12-31", "company actions": "2027-01-01", "company list": "2027-01-01", "investor complaints": "2027-01-01", "listing-day shareholding": "2027-01-01", "shareholding": "2027-01-01", "surveillance lists": "2027-01-01", "yearly results": "2027-01-01"}
+"problems": ["company list: ValueError('list.index(x): x not in list')", "nse daily file 2027-01-02: ValueError('list.index(x): x not in list')", "company actions: JSONDecodeError('Expecting value: line 2 column 1 (char 1)')", "shareholding: JSONDecodeError('Expecting value: line 2 column 1 (char 1)')", "yearly results: JSONDecodeError('Expecting value: line 2 column 1 (char 1)')", "investor complaints: JSONDecodeError('Expecting value: line 2 column 1 (char 1)')", "first pattern ACOL: JSONDecodeError('Expecting value: line 2 column 1 (char 1)')", "first pattern ECOFUEL: JSONDecodeError('Expecting value: line 2 column 1 (char 1)')", "first pattern HARITIND: JSONDecodeError('Expecting value: line 2 column 1 (char 1)')", "first pattern YOGIRAJ: JSONDecodeError('Expecting value: line 2 column 1 (char 1)')", "first pattern VPFL: JSONDecodeError('Expecting value: line 2 column 1 (char 1)')"],
+"worked": {"BSE daily files": "2027-01-01", "BSE first days": "2027-01-02", "NSE daily files": "2027-01-01", "company actions": "2027-01-01", "company list": "2027-01-01", "investor complaints": "2027-01-01", "listing-day shareholding": "2027-01-02", "shareholding": "2027-01-01", "surveillance lists": "2027-01-02", "yearly results": "2027-01-01"}
 }
